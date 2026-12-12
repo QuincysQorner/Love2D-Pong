@@ -17,6 +17,13 @@ function love.load()
     Bot.height = DefaultHeight
     Bot.y = 300
     Bot.x = 800 - Bot.width
+
+    Ball = {}
+    Ball.x = 400
+    Ball.y = 200
+    Ball.radius = 10
+    Ball.VelocityX = 10
+    Ball.VelocityY = 0
 end
 function love.update(dt)
     if love.keyboard.isDown("w") or love.keyboard.isDown("up") then
@@ -25,9 +32,18 @@ function love.update(dt)
         Player.y = Player.y + PaddleSpeed
     end
     Bot.x = 800 - Bot.width
+    -- bot crappy ai
+    if Ball.VelocityX >= 0 then
+        if Ball.y > Bot.y + Bot.height/2 then
+            Bot.y = Bot.y + PaddleSpeed
+        elseif Ball.y < Bot.y + Bot.height/2 then
+            Bot.y = Bot.y - PaddleSpeed
+        end
+    end 
 end
 
 function love.draw()
     love.graphics.rectangle("fill", Player.x, Player.y, Player.width, Player.height)
     love.graphics.rectangle("fill", Bot.x, Bot.y, Bot.width, Bot.height)
+    love.graphics.circle("fill", Ball.x, Ball.y, Ball.radius)
 end
