@@ -1,3 +1,5 @@
+require("conf")
+
 function love.load()
     PaddleSpeed = 4
 
@@ -24,6 +26,9 @@ function love.load()
     Ball.radius = 10
     Ball.VelocityX = 1
     Ball.VelocityY = 0
+
+    WindowDimensions = {}
+    WindowDimensions.width, WindowDimensions.height = love.graphics.getDimensions()
 end
 
 function CheckCollision(Obj1, Obj2)
@@ -54,30 +59,40 @@ function love.update(dt)
     end
     Bot.x = 800 - Bot.width
     -- bot crappy ai
-    if Ball.VelocityX >= 0 then
+    if Ball.VelocityX >= 0 and Ball.x >= 400 then
         if math.floor(Ball.y) > Bot.y + Bot.height/2 then
             Bot.y = Bot.y + PaddleSpeed
         elseif math.floor(Ball.y) < Bot.y + Bot.height/2 then
             Bot.y = Bot.y - PaddleSpeed
         end
     end
+    -- ball movement
+    -- No, stop thinking that
     Ball.x = Ball.x + Ball.VelocityX
     Ball.y = Ball.y + Ball.VelocityY
+
+    -- Paddle collision detection
+    local Ballspread = 0.5
+    local BallSpeedIncrease = 1.2
+
     if CheckCollision(Ball, Bot) == true then
-        Ball.VelocityX = (Ball.VelocityX * -1) * 1.1
-        Ball.VelocityY = Ball.VelocityY + math.random(-0.1, 0.1)
+        Ball.VelocityX = (Ball.VelocityX * -1) * BallSpeedIncrease
+        Ball.VelocityY = Ball.VelocityY + math.random(Ballspread * -1, Ballspread)
     end
     if CheckCollision(Ball, Player) == true then
-        Ball.VelocityX = (Ball.VelocityX * -1) * 1.1
-        Ball.VelocityY = Ball.VelocityY + math.random(-0.1, 0.1)
-        
+        Ball.VelocityX = (Ball.VelocityX * -1) * BallSpeedIncrease
+        Ball.VelocityY = Ball.VelocityY + math.random(Ballspread * -1, Ballspread)
+    end
+    -- Bounce of ceiling & floor
+    if CheckCollision(Ball,{x = 0,y = 0,width = WindowDimensions.width,height = 2,}) or CheckCollision(Ball, {x = 0, y = WindowDimensions.height, width = WindowDimensions.width, height = 2}) then
+        Ball.VelocityY = Ball.VelocityY * -1
     end
 end
 
 function love.draw()
 
     -- Decor
-    love.graphics.rectangle("fill", 400, 0, 3, 800)
+    love.graphics.rectangle("fill", WindowDimensions.width/2, 0, 3, WindowDimensions.height)
 
     -- Paddles n ball
     love.graphics.rectangle("fill", Player.x, Player.y, Player.width, Player.height)
