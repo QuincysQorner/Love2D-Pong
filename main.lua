@@ -2,7 +2,7 @@ function love.load()
     PaddleSpeed = 4
 
     DefaultWidth = 10
-    DefaultHeight = 60
+    DefaultHeight = 80
 
     Player = {}
     -- Player props
@@ -22,7 +22,7 @@ function love.load()
     Ball.x = 400
     Ball.y = 200
     Ball.radius = 10
-    Ball.VelocityX = 10
+    Ball.VelocityX = 1
     Ball.VelocityY = 0
 end
 
@@ -46,10 +46,6 @@ function CheckCollision(Obj1, Obj2)
     y2<y1 + h1
 end
 
-function math.roundToNearest(num, roundTo)
-    return (num / roundTo + 0.5) * roundTo
-end
-
 function love.update(dt)
     if love.keyboard.isDown("w") or love.keyboard.isDown("up") then
         Player.y = Player.y - PaddleSpeed
@@ -59,15 +55,31 @@ function love.update(dt)
     Bot.x = 800 - Bot.width
     -- bot crappy ai
     if Ball.VelocityX >= 0 then
-        if math.roundToNearest(Ball.y, PaddleSpeed) > Bot.y + Bot.height/2 then
+        if math.floor(Ball.y) > Bot.y + Bot.height/2 then
             Bot.y = Bot.y + PaddleSpeed
-        elseif math.roundToNearest(Ball.y, PaddleSpeed) < Bot.y + Bot.height/2 then
+        elseif math.floor(Ball.y) < Bot.y + Bot.height/2 then
             Bot.y = Bot.y - PaddleSpeed
         end
-    end 
+    end
+    Ball.x = Ball.x + Ball.VelocityX
+    Ball.y = Ball.y + Ball.VelocityY
+    if CheckCollision(Ball, Bot) == true then
+        Ball.VelocityX = (Ball.VelocityX * -1) * 1.1
+        Ball.VelocityY = Ball.VelocityY + math.random(-0.1, 0.1)
+    end
+    if CheckCollision(Ball, Player) == true then
+        Ball.VelocityX = (Ball.VelocityX * -1) * 1.1
+        Ball.VelocityY = Ball.VelocityY + math.random(-0.1, 0.1)
+        
+    end
 end
 
 function love.draw()
+
+    -- Decor
+    love.graphics.rectangle("fill", 400, 0, 3, 800)
+
+    -- Paddles n ball
     love.graphics.rectangle("fill", Player.x, Player.y, Player.width, Player.height)
     love.graphics.rectangle("fill", Bot.x, Bot.y, Bot.width, Bot.height)
     love.graphics.circle("fill", Ball.x, Ball.y, Ball.radius)
