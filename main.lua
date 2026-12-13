@@ -75,7 +75,7 @@ function love.update(dt)
 
     Ball.x = Ball.x + Ball.VelocityX * dt
     Ball.y = Ball.y + Ball.VelocityY * dt
-    local ballSpread = 0.2
+    local ballSpread = 100
     local ballSpeedIncrease = 1.25
 
     if CheckCollision(Ball, Bot) == true then
