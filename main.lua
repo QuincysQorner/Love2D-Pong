@@ -1,34 +1,40 @@
 require("conf")
 
 function love.load()
+    -- Paddle conf
     PaddleSpeed = 4
-
     DefaultWidth = 10
     DefaultHeight = 80
 
+    -- Window dimensions
+    WindowDimensions = {}
+    WindowDimensions.width, WindowDimensions.height = love.graphics.getDimensions()
+
     Player = {}
     -- Player props
-    Player.x = 0
-    Player.y = 300
     Player.width = DefaultWidth
     Player.height = DefaultHeight
+    Player.x = 0
+    Player.y = (WindowDimensions.height/2) - (Player.height/2)
+    Player.hitsound = love.audio.newSource("assets/P1HitSound.mp3", "static")
 
     Bot = {}
     -- Bot props
     Bot.width = DefaultWidth
     Bot.height = DefaultHeight
-    Bot.y = 300
+    Bot.y = (WindowDimensions.height/2) - (Bot.height/2)
     Bot.x = 800 - Bot.width
-
+    Bot.hitsound = love.audio.newSource("assets/P2HitSound.mp3", "static")
+    
     Ball = {}
+    -- Ball props
     Ball.x = 400
-    Ball.y = 200
+    Ball.y = WindowDimensions.height/2
     Ball.radius = 10
-    Ball.VelocityX = 1
+    Ball.VelocityX = -200
     Ball.VelocityY = 0
 
-    WindowDimensions = {}
-    WindowDimensions.width, WindowDimensions.height = love.graphics.getDimensions()
+
 end
 
 function CheckCollision(Obj1, Obj2)
@@ -58,33 +64,31 @@ function love.update(dt)
         Player.y = Player.y + PaddleSpeed
     end
     Bot.x = 800 - Bot.width
-    -- bot crappy ai
+    -- Bot AII
     if Ball.VelocityX >= 0 and Ball.x >= 400 then
         if math.floor(Ball.y) > Bot.y + Bot.height/2 then
-            Bot.y = Bot.y + PaddleSpeed
+            Bot.y = Bot.y + PaddleSpeed /2
         elseif math.floor(Ball.y) < Bot.y + Bot.height/2 then
-            Bot.y = Bot.y - PaddleSpeed
+            Bot.y = Bot.y - PaddleSpeed /2
         end
     end
-    -- ball movement
-    -- No, stop thinking that
-    Ball.x = Ball.x + Ball.VelocityX
-    Ball.y = Ball.y + Ball.VelocityY
 
-    -- Paddle collision detection
-    local Ballspread = 0.5
-    local BallSpeedIncrease = 1.2
+    Ball.x = Ball.x + Ball.VelocityX * dt
+    Ball.y = Ball.y + Ball.VelocityY * dt
+    local ballSpread = 0.2
+    local ballSpeedIncrease = 1.25
 
     if CheckCollision(Ball, Bot) == true then
-        Ball.VelocityX = (Ball.VelocityX * -1) * BallSpeedIncrease
-        Ball.VelocityY = Ball.VelocityY + math.random(Ballspread * -1, Ballspread)
+        Ball.VelocityX = (Ball.VelocityX * -1) * ballSpeedIncrease
+        Ball.VelocityY = Ball.VelocityY + math.random(ballSpread*-1, ballSpread)
+        love.audio.play(Bot.hitsound)
     end
     if CheckCollision(Ball, Player) == true then
-        Ball.VelocityX = (Ball.VelocityX * -1) * BallSpeedIncrease
-        Ball.VelocityY = Ball.VelocityY + math.random(Ballspread * -1, Ballspread)
+        Ball.VelocityX = (Ball.VelocityX * -1) * ballSpeedIncrease
+        Ball.VelocityY = Ball.VelocityY + math.random(ballSpread*-1, ballSpread)
+        love.audio.play(Player.hitsound)
     end
-    -- Bounce of ceiling & floor
-    if CheckCollision(Ball,{x = 0,y = 0,width = WindowDimensions.width,height = 2,}) or CheckCollision(Ball, {x = 0, y = WindowDimensions.height, width = WindowDimensions.width, height = 2}) then
+    if CheckCollision(Ball,{x = 0,y = 0,width = WindowDimensions.width,height = 5,}) or CheckCollision(Ball, {x = 0, y = WindowDimensions.height, width = WindowDimensions.width, height = 5}) then
         Ball.VelocityY = Ball.VelocityY * -1
     end
 end
