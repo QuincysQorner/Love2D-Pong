@@ -95,16 +95,16 @@ function love.update(dt)
     Ball.x = Ball.x + Ball.VelocityX * dt
     Ball.y = Ball.y + Ball.VelocityY * dt
     local ballSpread = 100
-    local ballSpeedIncrease = 1.25
+    local ballSpeedIncrease = 5
     -- Scoring and collision checks {
     -- Ball collisions {
     if CheckCollision(Ball, Bot) == true then
-        Ball.VelocityX = (Ball.VelocityX * -1) * ballSpeedIncrease
+        Ball.VelocityX = (Ball.VelocityX * -1) + ballSpeedIncrease
         Ball.VelocityY = Ball.VelocityY + math.random(ballSpread*-1, ballSpread)
         love.audio.play(Bot.hitsound)
     end
     if CheckCollision(Ball, Player) == true then
-        Ball.VelocityX = (Ball.VelocityX * -1) * ballSpeedIncrease
+        Ball.VelocityX = (Ball.VelocityX * -1) + ballSpeedIncrease
         Ball.VelocityY = Ball.VelocityY + math.random(ballSpread*-1, ballSpread)
         love.audio.play(Player.hitsound)
     end
