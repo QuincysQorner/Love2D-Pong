@@ -17,6 +17,7 @@ function love.load()
     Player.x = 0
     Player.y = (WindowDimensions.height/2) - (Player.height/2)
     Player.hitsound = love.audio.newSource("assets/P1HitSound.mp3", "static")
+    Player.score = 0
 
     Bot = {}
     -- Bot props
@@ -25,6 +26,7 @@ function love.load()
     Bot.y = (WindowDimensions.height/2) - (Bot.height/2)
     Bot.x = 800 - Bot.width
     Bot.hitsound = love.audio.newSource("assets/P2HitSound.mp3", "static")
+    Bot.score = 0
     
     Ball = {}
     -- Ball props
