@@ -125,6 +125,11 @@ function love.update(dt)
     elseif Player.y > WindowDimensions.height - Player.height then
         Player.y = WindowDimensions.height - Player.height
     end
+    if Bot.y < 0 then
+        Bot.y = 0
+    elseif Bot.y > WindowDimensions.height - Bot.height then
+        Bot.y = WindowDimensions.height - Bot.height
+    end
     --}
   -- }
 end
