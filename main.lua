@@ -68,10 +68,15 @@ function CheckCollision(Obj1, Obj2)
     y2<y1 + h1
 end
 
-function ResetBall()
+function ResetBoard()
+    -- Ball
     Ball.x = WindowDimensions.width/2
     Ball.y = WindowDimensions.height/2
     Ball.VelocityX = BallStartUpVel
+    Ball.VelocityY = 0
+    -- Paddles
+    Bot.y = (WindowDimensions.height/2) - (Bot.height/2)
+    Player.y = (WindowDimensions.height/2) - (Player.height/2)
 end
 
 function love.update(dt)
@@ -114,10 +119,10 @@ function love.update(dt)
     -- Points {    
     if Ball.x < 0 then
         Bot.score = Bot.score + 1
-        ResetBall()
+        ResetBoard()
     elseif Ball.x > WindowDimensions.width then
         Player.score = Player.score + 1
-        ResetBall()
+        ResetBoard()
     end
     -- }} Paddle collisions {
     if Player.y < 0 then
