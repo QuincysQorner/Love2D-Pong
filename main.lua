@@ -3,10 +3,15 @@ require("conf")
 function love.load()
     -- config
     BallStartUpVel = -200
+    Fontsize = 64
+
+    -- Font stuff
+    Font = love.graphics.newFont("assets/ByteBounce.ttf",Fontsize)
+    love.graphics.setFont(Font)
 
 
     -- Paddle conf
-    PaddleSpeed = 4
+    PaddleSpeed = 300
     DefaultWidth = 10
     DefaultHeight = 80
 
@@ -73,17 +78,17 @@ function love.update(dt)
     WindowDimensions.width, WindowDimensions.height = love.graphics.getDimensions()
 
     if love.keyboard.isDown("w") or love.keyboard.isDown("up") then
-        Player.y = Player.y - PaddleSpeed
+        Player.y = Player.y - PaddleSpeed * dt
     elseif love.keyboard.isDown("s") or love.keyboard.isDown("down") then
-        Player.y = Player.y + PaddleSpeed
+        Player.y = Player.y + PaddleSpeed * dt
     end
     Bot.x = 800 - Bot.width
     -- Bot AII
     if Ball.VelocityX >= 0 and Ball.x >= 400 then
         if math.floor(Ball.y) > Bot.y + Bot.height/2 then
-            Bot.y = Bot.y + PaddleSpeed /2
+            Bot.y = Bot.y + PaddleSpeed * dt
         elseif math.floor(Ball.y) < Bot.y + Bot.height/2 then
-            Bot.y = Bot.y - PaddleSpeed /2
+            Bot.y = Bot.y - PaddleSpeed * dt
         end
     end
 
@@ -91,7 +96,8 @@ function love.update(dt)
     Ball.y = Ball.y + Ball.VelocityY * dt
     local ballSpread = 100
     local ballSpeedIncrease = 1.25
-
+    -- Scoring and collision checks {
+    -- Ball collisions {
     if CheckCollision(Ball, Bot) == true then
         Ball.VelocityX = (Ball.VelocityX * -1) * ballSpeedIncrease
         Ball.VelocityY = Ball.VelocityY + math.random(ballSpread*-1, ballSpread)
@@ -105,13 +111,22 @@ function love.update(dt)
     if CheckCollision(Ball,{x = 0,y = 0,width = WindowDimensions.width,height = 5,}) or CheckCollision(Ball, {x = 0, y = WindowDimensions.height, width = WindowDimensions.width, height = 5}) then
         Ball.VelocityY = Ball.VelocityY * -1
     end
-
+    -- Points {    
     if Ball.x < 0 then
+        Bot.score = Bot.score + 1
+        ResetBall()
+    elseif Ball.x > WindowDimensions.width then
         Player.score = Player.score + 1
         ResetBall()
-    elseif Ball.x < WindowDimensions.width then
-        Bot.score = Bot.score + 1
     end
+    -- }} Paddle collisions {
+    if Player.y < 0 then
+        Player.y = 0
+    elseif Player.y > WindowDimensions.height - Player.height then
+        Player.y = WindowDimensions.height - Player.height
+    end
+    --}
+  -- }
 end
 
 function love.draw()
@@ -123,4 +138,8 @@ function love.draw()
     love.graphics.rectangle("fill", Player.x, Player.y, Player.width, Player.height)
     love.graphics.rectangle("fill", Bot.x, Bot.y, Bot.width, Bot.height)
     love.graphics.circle("fill", Ball.x, Ball.y, Ball.radius)
+
+    -- Scores
+    love.graphics.print(Player.score, (WindowDimensions.width/2)-75 - Fontsize/2, 80)
+    love.graphics.print(Bot.score, (WindowDimensions.width/2)+75, 80)
 end
