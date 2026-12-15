@@ -1,2 +1,2 @@
-# A recreation of the classic game Pong in Love2D
-Mainly just to practice using git lol
+# A recreation of Pong in Love2D (With some extra features)
+Mainly just to practice using github & my lua skills :>
