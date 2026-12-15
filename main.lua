@@ -1,6 +1,10 @@
 require("conf")
 
 function love.load()
+    -- config
+    BallStartUpVel = -200
+
+
     -- Paddle conf
     PaddleSpeed = 4
     DefaultWidth = 10
@@ -30,7 +34,7 @@ function love.load()
     
     Ball = {}
     -- Ball props
-    Ball.x = 400
+    Ball.x = WindowDimensions.width/2
     Ball.y = WindowDimensions.height/2
     Ball.radius = 10
     Ball.VelocityX = -200
@@ -59,7 +63,15 @@ function CheckCollision(Obj1, Obj2)
     y2<y1 + h1
 end
 
+function ResetBall()
+    Ball.x = WindowDimensions.width/2
+    Ball.y = WindowDimensions.height/2
+    Ball.VelocityX = BallStartUpVel
+end
+
 function love.update(dt)
+    WindowDimensions.width, WindowDimensions.height = love.graphics.getDimensions()
+
     if love.keyboard.isDown("w") or love.keyboard.isDown("up") then
         Player.y = Player.y - PaddleSpeed
     elseif love.keyboard.isDown("s") or love.keyboard.isDown("down") then
@@ -92,6 +104,13 @@ function love.update(dt)
     end
     if CheckCollision(Ball,{x = 0,y = 0,width = WindowDimensions.width,height = 5,}) or CheckCollision(Ball, {x = 0, y = WindowDimensions.height, width = WindowDimensions.width, height = 5}) then
         Ball.VelocityY = Ball.VelocityY * -1
+    end
+
+    if Ball.x < 0 then
+        Player.score = Player.score + 1
+        ResetBall()
+    elseif Ball.x < WindowDimensions.width then
+        Bot.score = Bot.score + 1
     end
 end
 
