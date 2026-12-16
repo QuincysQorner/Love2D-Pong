@@ -1,4 +1,4 @@
-require("conf")
+local WaitCTRLS = require("WaitCTRLS")
 
 function love.load()
     -- config
@@ -80,6 +80,7 @@ function ResetBoard()
 end
 
 function love.update(dt)
+    WaitCTRLS.HandDT()
     WindowDimensions.width, WindowDimensions.height = love.graphics.getDimensions()
 
     if love.keyboard.isDown("w") or love.keyboard.isDown("up") then
@@ -105,12 +106,12 @@ function love.update(dt)
     -- Ball collisions {
     if CheckCollision(Ball, Bot) == true then
         Ball.VelocityX = (Ball.VelocityX * -1) + ballSpeedIncrease
-        Ball.VelocityY = Ball.VelocityY + math.random(ballSpread*-1, ballSpread)
+        Ball.VelocityY = Ball.VelocityY + love.math.random(ballSpread*-1, ballSpread)
         love.audio.play(Bot.hitsound)
     end
     if CheckCollision(Ball, Player) == true then
         Ball.VelocityX = (Ball.VelocityX * -1) + ballSpeedIncrease
-        Ball.VelocityY = Ball.VelocityY + math.random(ballSpread*-1, ballSpread)
+        Ball.VelocityY = Ball.VelocityY + love.math.random(ballSpread*-1, ballSpread)
         love.audio.play(Player.hitsound)
     end
     if CheckCollision(Ball,{x = 0,y = 0,width = WindowDimensions.width,height = 5,}) or CheckCollision(Ball, {x = 0, y = WindowDimensions.height, width = WindowDimensions.width, height = 5}) then
@@ -140,7 +141,6 @@ function love.update(dt)
 end
 
 function love.draw()
-
     -- Decor
     love.graphics.rectangle("fill", WindowDimensions.width/2, 0, 3, WindowDimensions.height)
 
