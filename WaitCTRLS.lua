@@ -2,18 +2,28 @@ WaitCTRLS = {}
 local deltatime = 0
 local timerActive = false
 local timeLeft = 0
+local selectedAction = nil
+function reset()
+    timerActive = false
+    timeLeft = 0
+    selectedAction = nil
+end
 
 function WaitCTRLS.HandDT(dt)
     deltatime = dt
+    if timerActive == true then
+        timeLeft = timeLeft - deltatime
+        if timeLeft <= 0 and selectedAction then
+            selectedAction()
+            reset()
+        end
+    end
 end
 
-function activateTimer(secondWait)
+function WaitCTRLS.WaitForSeconds(secondWait, action)
     timerActive = true
     timeLeft = secondWait
-end
-
-function WaitCTRLS.WaitForSeconds(secondWait)
-    
+    selectedAction = action
 end
 
 return WaitCTRLS
