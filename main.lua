@@ -108,7 +108,6 @@ function love.update(dt)
         Ball.VelocityX = (Ball.VelocityX * -1) + ballSpeedIncrease
         Ball.VelocityY = Ball.VelocityY + love.math.random(ballSpread*-1, ballSpread)
         love.audio.play(Bot.hitsound)
-        WaitCTRLS.WaitForSeconds(2, function() love.audio.play(Bot.hitsound) end)
     end
     if CheckCollision(Ball, Player) == true then
         Ball.VelocityX = (Ball.VelocityX * -1) + ballSpeedIncrease
