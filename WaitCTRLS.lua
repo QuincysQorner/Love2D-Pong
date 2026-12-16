@@ -9,6 +9,12 @@ function reset()
     selectedAction = nil
 end
 
+function initializeTimer(secondWait, action)
+    timerActive = true
+    timeLeft = secondWait
+    selectedAction = action
+end
+
 function WaitCTRLS.HandDT(dt)
     deltatime = dt
     if timerActive == true then
@@ -21,9 +27,7 @@ function WaitCTRLS.HandDT(dt)
 end
 
 function WaitCTRLS.WaitForSeconds(secondWait, action)
-    timerActive = true
-    timeLeft = secondWait
-    selectedAction = action
+    initializeTimer(secondWait, action)
 end
 
 return WaitCTRLS
