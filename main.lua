@@ -101,7 +101,7 @@ function love.update(dt)
     Ball.x = Ball.x + Ball.VelocityX * dt
     Ball.y = Ball.y + Ball.VelocityY * dt
     local ballSpread = 100
-    local ballSpeedIncrease = 5
+    local ballSpeedIncrease = 10
     -- Scoring and collision checks {
     -- Ball collisions {
     if CheckCollision(Ball, Bot) == true then
@@ -115,7 +115,7 @@ function love.update(dt)
         love.audio.play(Player.hitsound)
     end
     if CheckCollision(Ball,{x = 0,y = 0,width = WindowDimensions.width,height = 5,}) or CheckCollision(Ball, {x = 0, y = WindowDimensions.height, width = WindowDimensions.width, height = 5}) then
-        Ball.VelocityY = Ball.VelocityY * -1
+        Ball.VelocityY = Ball.VelocityY * -1.1
     end
     -- Points {    
     if Ball.x < 0 then
