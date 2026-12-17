@@ -1,6 +1,5 @@
 local WaitCTRLS = require("WaitCTRLS")
---local WindowShake = require("WindowShake")
--- Will uncomment this when I need windowshake
+local WindowShake = require("WindowShake")
 
 function love.load()
     -- Config
@@ -113,8 +112,7 @@ function love.update(dt)
     local ballSpread = 100
     local ballSpeedIncrease = 10
     
-    -- Scoring and collision checks {
-    -- Ball collisions {
+    -- Ball collisions 
     if CheckCollision(Ball, Bot) == true then
         Ball.VelocityX = (Ball.VelocityX * -1) + ballSpeedIncrease
         Ball.VelocityY = Ball.VelocityY + love.math.random(ballSpread*-1, ballSpread)
@@ -128,15 +126,19 @@ function love.update(dt)
     if CheckCollision(Ball,{x = 0,y = 0,width = WindowDimensions.width,height = 5,}) or CheckCollision(Ball, {x = 0, y = WindowDimensions.height, width = WindowDimensions.width, height = 5}) then
         Ball.VelocityY = Ball.VelocityY * -1.1
     end
-    -- Points {    
+
+    -- Points    
     if Ball.x < 0 then
+        WaitCTRLS.WaitForSeconds(0.2, ResetBoard(), "after")
+        WindowShake.Shake(5, 3, 0.2)
         Bot.score = Bot.score + 1
-        ResetBoard()
     elseif Ball.x > WindowDimensions.width then
+        WaitCTRLS.WaitForSeconds(0.2, ResetBoard(), "after")
+        WindowShake.Shake(5, 3, 0.2)
         Player.score = Player.score + 1
-        ResetBoard()
     end
-    -- }} Paddle collisions {
+
+    -- Paddle collisions with ceiling & floor
     if Player.y < 0 then
         Player.y = 0
     elseif Player.y > WindowDimensions.height - Player.height then
@@ -147,8 +149,6 @@ function love.update(dt)
     elseif Bot.y > WindowDimensions.height - Bot.height then
         Bot.y = WindowDimensions.height - Bot.height
     end
-    --}
-  -- }
 end
 
 function love.draw()
