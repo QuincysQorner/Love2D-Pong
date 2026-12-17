@@ -89,7 +89,7 @@ function love.update(dt)
         Player.y = Player.y + PaddleSpeed * dt
     end
     Bot.x = 800 - Bot.width
-    -- Bot AII
+    -- Bot AI
     if Ball.VelocityX >= 0 and Ball.x >= 400 then
         if math.floor(Ball.y) > Bot.y + Bot.height/2 then
             Bot.y = Bot.y + PaddleSpeed * dt
