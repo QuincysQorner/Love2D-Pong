@@ -1,8 +1,5 @@
 WaitCTRLS = {}
 local deltatime = 0
-local timerActive = false
-local timeLeft = 0
-local selectedAction = nil
 local selectedMode = "after"
 local waits = {}
 function reset(pos)
