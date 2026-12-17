@@ -1,5 +1,6 @@
 local WaitCTRLS = require("WaitCTRLS")
-local WindowShake = require("WindowShake")
+--local WindowShake = require("WindowShake")
+-- Will uncomment this when I need windowshake
 
 function love.load()
     -- Config
@@ -46,10 +47,9 @@ function love.load()
     Ball.radius = 10
     Ball.VelocityX = -200
     Ball.VelocityY = 0
-
-
 end
 
+-- Probably should put this in a module... ehh too late im lazy
 function CheckCollision(Obj1, Obj2)
     local x1, x2, y1, y2 = Obj1.x, Obj2.x, Obj1.y, Obj2.y
     local w1, w2, h1, h2 = nil, nil, nil, nil
@@ -84,15 +84,18 @@ end
 function love.update(dt)
     -- Window properties
     WindowDimensions.width, WindowDimensions.height = love.graphics.getDimensions()
+
     -- Hand values to modules
     WaitCTRLS.HandDT(dt)
 
+    -- Keyboard input
     if love.keyboard.isDown("w") or love.keyboard.isDown("up") then
         Player.y = Player.y - PaddleSpeed * dt
     elseif love.keyboard.isDown("s") or love.keyboard.isDown("down") then
         Player.y = Player.y + PaddleSpeed * dt
     end
     Bot.x = 800 - Bot.width
+
     -- Bot AI
     if Ball.VelocityX >= 0 and Ball.x >= 400 then
         if math.floor(Ball.y) > Bot.y + Bot.height/2 then
@@ -102,10 +105,14 @@ function love.update(dt)
         end
     end
 
+    -- Ball movement logic
     Ball.x = Ball.x + Ball.VelocityX * dt
     Ball.y = Ball.y + Ball.VelocityY * dt
+
+    -- Ball config
     local ballSpread = 100
     local ballSpeedIncrease = 10
+    
     -- Scoring and collision checks {
     -- Ball collisions {
     if CheckCollision(Ball, Bot) == true then
