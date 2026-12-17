@@ -1,7 +1,7 @@
 local WaitCTRLS = require("WaitCTRLS")
 
 function love.load()
-    -- config
+    -- Config
     BallStartUpVel = -200
     Fontsize = 64
 
