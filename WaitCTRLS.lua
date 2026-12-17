@@ -4,33 +4,36 @@ local timerActive = false
 local timeLeft = 0
 local selectedAction = nil
 local selectedMode = "after"
-function reset()
-    timerActive = false
-    timeLeft = 0
-    selectedAction = nil
+local waits = {}
+function reset(pos)
+    table.remove(waits, pos)
 end
 
 function initializeTimer(secondWait, action, mode)
+    props = {}
     if mode == nil then
-        selectedMode = "after"
+        props.selectedMode = "after"
     else
-        selectedMode = mode
+        props.selectedMode = mode
     end
-    timerActive = true
-    timeLeft = secondWait
-    selectedAction = action
+    props.timerActive = true
+    props.timeLeft = secondWait
+    props.selectedAction = action
+    table.insert(waits, props)
 end
 
 function WaitCTRLS.HandDT(dt)
     deltatime = dt
-    if timerActive == true then
-        timeLeft = timeLeft - deltatime
-        if selectedMode == "during" and selectedAction then
-            selectedAction()
-        end
-        if timeLeft <= 0 and selectedAction and string.lower(selectedMode) == "after" then
-            selectedAction()
-            reset()
+    for i, v in ipairs(waits) do
+        if v.timerActive == true then
+            v.timeLeft = v.timeLeft - deltatime
+            if selectedMode == "during" and v.selectedAction then
+                v.selectedAction()
+            end
+            if v.timeLeft <= 0 and v.selectedAction then
+                v.selectedAction()
+                reset(i)
+            end
         end
     end
 end
