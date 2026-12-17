@@ -1,4 +1,5 @@
 local WaitCTRLS = require("WaitCTRLS")
+local WindowShake = require("WindowShake")
 
 function love.load()
     -- Config
@@ -18,6 +19,7 @@ function love.load()
     -- Window dimensions
     WindowDimensions = {}
     WindowDimensions.width, WindowDimensions.height = love.graphics.getDimensions()
+    WindowDimensions.x, WindowDimensions.y = love.window.getPosition()
 
     Player = {}
     -- Player props
@@ -80,8 +82,10 @@ function ResetBoard()
 end
 
 function love.update(dt)
-    WaitCTRLS.HandDT(dt)
+    -- Window properties
     WindowDimensions.width, WindowDimensions.height = love.graphics.getDimensions()
+    -- Hand values to modules
+    WaitCTRLS.HandDT(dt)
 
     if love.keyboard.isDown("w") or love.keyboard.isDown("up") then
         Player.y = Player.y - PaddleSpeed * dt
