@@ -10,6 +10,7 @@ function love.load()
     Font = love.graphics.newFont("assets/ByteBounce.ttf",Fontsize)
     love.graphics.setFont(Font)
     ExplosionSound = love.audio.newSource("assets/Explosion.mp3", "static")
+    -- funny resizing: love.window.setMode(800, 600, {resizable=true})
 
 
     -- Paddle conf
@@ -36,7 +37,7 @@ function love.load()
     Bot.width = DefaultWidth
     Bot.height = DefaultHeight
     Bot.y = (WindowDimensions.height/2) - (Bot.height/2)
-    Bot.x = 800 - Bot.width
+    Bot.x = WindowDimensions.width - Bot.width
     Bot.hitsound = love.audio.newSource("assets/P2HitSound.mp3", "static")
     Bot.score = 0
     
@@ -94,10 +95,10 @@ function love.update(dt)
     elseif love.keyboard.isDown("s") or love.keyboard.isDown("down") then
         Player.y = Player.y + PaddleSpeed * dt
     end
-    Bot.x = 800 - Bot.width
+    Bot.x = WindowDimensions.width - Bot.width
 
     -- Bot AI
-    if Ball.VelocityX >= 0 and Ball.x >= 400 then
+    if Ball.VelocityX >= 0 and Ball.x >= WindowDimensions.width/2 then
         if math.floor(Ball.y) > Bot.y + Bot.height/2 then
             Bot.y = Bot.y + PaddleSpeed * dt
         elseif math.floor(Ball.y) < Bot.y + Bot.height/2 then
