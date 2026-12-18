@@ -10,7 +10,7 @@ function love.load()
     Font = love.graphics.newFont("assets/ByteBounce.ttf",Fontsize)
     love.graphics.setFont(Font)
     ExplosionSound = love.audio.newSource("assets/Explosion.mp3", "static")
-    -- funny resizing: love.window.setMode(800, 600, {resizable=true})
+    --funny resizing: love.window.setMode(800, 600, {resizable=true})
 
 
     -- Paddle conf
