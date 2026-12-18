@@ -6,9 +6,10 @@ function love.load()
     BallStartUpVel = -200
     Fontsize = 64
 
-    -- Font stuff
+    -- Loading n stuff
     Font = love.graphics.newFont("assets/ByteBounce.ttf",Fontsize)
     love.graphics.setFont(Font)
+    ExplosionSound = love.audio.newSource("assets/Explosion.mp3", "static")
 
 
     -- Paddle conf
@@ -133,10 +134,12 @@ function love.update(dt)
     if Ball.x < 0 then
         WaitCTRLS.WaitForSeconds(0.2, ResetBoard(), "after")
         WindowShake.Shake(5, 3, 0.2)
+        love.audio.play(ExplosionSound)
         Bot.score = Bot.score + 1
     elseif Ball.x > WindowDimensions.width then
         WaitCTRLS.WaitForSeconds(1, ResetBoard(), "after")
         WindowShake.Shake(5, 3, 0.2)
+        love.audio.play(ExplosionSound)
         Player.score = Player.score + 1
     end
 
