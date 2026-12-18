@@ -109,22 +109,24 @@ function love.update(dt)
     Ball.y = Ball.y + Ball.VelocityY * dt
 
     -- Ball config
-    local ballSpread = 100
+    local ballSpread = 90
     local ballSpeedIncrease = 10
     
     -- Ball collisions 
     if CheckCollision(Ball, Bot) == true then
         Ball.VelocityX = (Ball.VelocityX * -1) + ballSpeedIncrease
+        Ball.x = Ball.x - 1 
         Ball.VelocityY = Ball.VelocityY + love.math.random(ballSpread*-1, ballSpread)
         love.audio.play(Bot.hitsound)
     end
     if CheckCollision(Ball, Player) == true then
         Ball.VelocityX = (Ball.VelocityX * -1) + ballSpeedIncrease
+        Ball.x = Ball.x + 1
         Ball.VelocityY = Ball.VelocityY + love.math.random(ballSpread*-1, ballSpread)
         love.audio.play(Player.hitsound)
     end
     if CheckCollision(Ball,{x = 0,y = 0,width = WindowDimensions.width,height = 5,}) or CheckCollision(Ball, {x = 0, y = WindowDimensions.height, width = WindowDimensions.width, height = 5}) then
-        Ball.VelocityY = Ball.VelocityY * -1.1
+        Ball.VelocityY = Ball.VelocityY * -1.05
     end
 
     -- Points    
@@ -133,7 +135,7 @@ function love.update(dt)
         WindowShake.Shake(5, 3, 0.2)
         Bot.score = Bot.score + 1
     elseif Ball.x > WindowDimensions.width then
-        WaitCTRLS.WaitForSeconds(0.2, ResetBoard(), "after")
+        WaitCTRLS.WaitForSeconds(1, ResetBoard(), "after")
         WindowShake.Shake(5, 3, 0.2)
         Player.score = Player.score + 1
     end
